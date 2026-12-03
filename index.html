@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aman Kachaganov — Forward Deployed AI Engineer &amp; Systems Architect</title>
+  <meta name="description" content="Forward Deployed AI Engineer &amp; Systems Architect (CEO at Jed.ai tech). Reliability-first AI workflows, deterministic guardrails, FastAPI, Python &amp; n8n for US &amp; EU remote teams." />
+  <meta property="og:title" content="Aman Kachaganov — Forward Deployed AI Engineer" />
+  <meta property="og:description" content="I engineer AI systems that don't break when prompts fail. Remote US/EU &amp; Fractional AI Architecture." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F5F5F7;
+      --surface: rgba(255, 255, 255, 0.86);
+      --surface-solid: #FFFFFF;
+      --ink: #1D1D1F;
+      --ink-2: #515154;
+      --muted: #86868B;
+      --line: rgba(29, 29, 31, 0.09);
+      --blue: #0071E3;
+      --blue-soft: rgba(0, 113, 227, 0.10);
+      --green: #28A745;
+      --green-soft: rgba(40, 167, 69, 0.11);
+      --orange: #D97706;
+      --orange-soft: rgba(217, 119, 6, 0.11);
+      --red: #DC2626;
+      --red-soft: rgba(220, 38, 38, 0.10);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.045), 0 1px 2px rgba(0, 0, 0, 0.03);
+      --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
+      --mono: "JetBrains Mono", "SF Mono", ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Progress bar across top */
+    .scroll-meter {
+      position: fixed;
+      top: 0; left: 0; height: 2.5px; width: 0%;
+      background: linear-gradient(90deg, #0071E3, #34AADC);
+      z-index: 120;
+      pointer-events: none;
+    }
+
+    /* Apple Frosted Top Nav */
+    .nav {
+      position: fixed;
+      top: 14px; left: 50%; transform: translateX(-50%);
+      width: min(1080px, calc(100% - 28px));
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.76);
+      backdrop-filter: saturate(180%) blur(24px);
+      -webkit-backdrop-filter: saturate(180%) blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      z-index: 100;
+    }
+
+    .nav-brand {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--ink); font-weight: 700; font-size: 14.5px; letter-spacing: -0.02em;
+    }
+    .nav-avatar {
+      width: 28px; height: 28px; border-radius: 50%; object-fit: cover;
+      border: 1px solid var(--line);
+    }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a {
+      text-decoration: none; color: var(--ink-2); font-size: 13.5px; font-weight: 500;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 10px 18px; border-radius: 999px; font-family: inherit;
+      font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer;
+      border: 1px solid var(--line); background: #FFFFFF; color: var(--ink);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s, background 0.15s;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08); }
+    .btn-primary {
+      background: var(--blue); color: #FFFFFF; border-color: transparent;
+      box-shadow: 0 6px 18px rgba(0, 113, 227, 0.28);
+    }
+    .btn-primary:hover { background: #0062C4; box-shadow: 0 10px 26px rgba(0, 113, 227, 0.36); }
+    .btn-sm { padding: 7px 14px; font-size: 13px; }
+
+    .container {
+      width: min(1120px, calc(100% - 36px));
+      margin: 0 auto;
+    }
+
+    /* ========================================================================
+       SECTION 1: DEPTH PARALLAX HERO
+       ======================================================================== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      padding: 130px 0 88px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 70% 50% at 75% 15%, rgba(0, 113, 227, 0.08), transparent 60%),
+        radial-gradient(ellipse 55% 45% at 15% 85%, rgba(40, 167, 69, 0.055), transparent 60%),
+        var(--bg);
+    }
+
+    .hero-grid-bg {
+      position: absolute; inset: -40px;
+      background-image: radial-gradient(rgba(29, 29, 31, 0.075) 1.2px, transparent 1.2px);
+      background-size: 32px 32px;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .hero-inner {
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 52px; align-items: center;
+    }
+
+    .availability-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--line);
+      font-size: 12.5px; font-weight: 600; color: var(--ink-2);
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+    .pulse-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--green);
+      box-shadow: 0 0 0 4px rgba(40, 167, 69, 0.2);
+      animation: pulse 2.2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.22); }
+      50% { box-shadow: 0 0 0 7px rgba(40, 167, 69, 0.04); }
+    }
+
+    .hero h1 {
+      margin: 0 0 20px;
+      font-size: clamp(38px, 5.4vw, 64px);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.04;
+      color: var(--ink);
+    }
+    .hero h1 .accent { color: var(--blue); }
+
+    .hero-lead {
+      font-size: clamp(16.5px, 1.8vw, 19.5px);
+      line-height: 1.55;
+      color: var(--ink-2);
+      max-width: 560px;
+      margin: 0 0 30px;
+    }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-bottom: 34px; }
+
+    .hero-facts {
+      display: flex; flex-wrap: wrap; gap: 22px;
+      padding-top: 22px; border-top: 1px solid var(--line);
+    }
+    .fact-num { font-family: var(--mono); font-size: 20px; font-weight: 700; color: var(--ink); }
+    .fact-lbl { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+    /* Portrait Stage with 3D Depth Layers */
+    .portrait-stage {
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      will-change: transform;
+    }
+
+    .portrait-card {
+      position: relative;
+      width: min(370px, 100%);
+      aspect-ratio: 4 / 4.6;
+      border-radius: 34px;
+      background: linear-gradient(160deg, #FFFFFF, #ECEEF2);
+      padding: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .portrait-img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center top;
+      border-radius: 24px; display: block;
+      filter: contrast(1.04);
+      will-change: transform;
+    }
+
+    .float-badge {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: saturate(180%) blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 16px;
+      padding: 10px 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.09);
+      font-size: 12.5px;
+      will-change: transform;
+    }
+    .float-badge strong { display: block; font-size: 13px; color: var(--ink); }
+    .float-badge span { color: var(--muted); font-size: 11.5px; }
+    .fb-top { top: 24px; right: -18px; }
+    .fb-bot { bottom: 26px; left: -24px; }
+
+    /* ========================================================================
+       SECTION 2: STICKY SCROLL-CINEMA ("VIDEO-LIKE SCROLL" ARCHITECTURE REEL)
+       ======================================================================== */
+    .cinema-track {
+      position: relative;
+      height: 360vh;
+    }
+
+    .cinema-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: linear-gradient(180deg, #F5F5F7 0%, #FFFFFF 45%, #F5F5F7 100%);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cinema-layout {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .cinema-eyebrow {
+      font-family: var(--mono);
+      font-size: 12px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 12px;
+    }
+
+    .scene-stack {
+      position: relative;
+      min-height: 290px;
+    }
+
+    .scene-copy {
+      position: absolute; inset: 0;
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .scene-copy.active {
+      opacity: 1; transform: translateY(0); pointer-events: auto;
+    }
+    .scene-copy h2 {
+      margin: 0 0 14px;
+      font-size: clamp(26px, 3.2vw, 38px);
+      font-weight: 800; letter-spacing: -0.035em; line-height: 1.1;
+    }
+    .scene-copy p {
+      margin: 0 0 18px;
+      font-size: 16px; line-height: 1.6; color: var(--ink-2);
+    }
+    .scene-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      font-family: var(--mono); font-size: 12px; font-weight: 500;
+      padding: 5px 11px; border-radius: 999px;
+      background: var(--blue-soft); color: var(--blue);
+    }
+    .tag-neutral { background: rgba(29, 29, 31, 0.06); color: var(--ink-2); }
+
+    .scrubber {
+      display: flex; align-items: center; gap: 10px;
+      margin-top: 26px;
+    }
+    .scrub-btn {
+      display: flex; align-items: center; gap: 7px;
+      padding: 6px 12px; border-radius: 999px;
+      border: 1px solid var(--line); background: #FFFFFF;
+      font-family: var(--mono); font-size: 11.5px; font-weight: 600;
+      color: var(--muted); cursor: pointer;
+      transition: all 0.2s;
+    }
+    .scrub-btn.active {
+      background: var(--ink); color: #FFFFFF; border-color: var(--ink);
+    }
+
+    .cinema-stage {
+      position: relative;
+      border-radius: var(--radius-xl);
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      aspect-ratio: 16 / 10.6;
+    }
+    #cinemaCanvas {
+      width: 100%; height: 100%; display: block;
+    }
+    .canvas-hud {
+      position: absolute; bottom: 14px; left: 16px; right: 16px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--mono); font-size: 11.5px; color: var(--muted);
+      pointer-events: none;
+    }
+
+    /* ========================================================================
+       SECTION 3: STICKY STACKED PARALLAX CASE STUDIES
+       ======================================================================== */
+    .section { padding: 104px 0; }
+    .sec-head { max-width: 680px; margin-bottom: 52px; }
+    .sec-head h2 {
+      margin: 8px 0 12px;
+      font-size: clamp(30px, 3.8vw, 44px);
+      font-weight: 800; letter-spacing: -0.035em; line-height: 1.08;
+    }
+    .sec-head p { margin: 0; font-size: 17px; color: var(--ink-2); line-height: 1.55; }
+
+    .case-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .case-card {
+      background: var(--surface-solid);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 28px 30px;
+      box-shadow: var(--shadow);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+      opacity: 0; transform: translateY(34px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s;
+    }
+    .case-card.visible { opacity: 1; transform: translateY(0); }
+    .case-card:hover { box-shadow: var(--shadow-lg); }
+
+    .case-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .ev-badge {
+      font-family: var(--mono); font-size: 11.5px; font-weight: 600;
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(29, 29, 31, 0.06); color: var(--ink-2);
+    }
+    .st-pill {
+      font-size: 11.5px; font-weight: 600; padding: 4px 11px; border-radius: 999px;
+    }
+    .st-live { background: var(--green-soft); color: #166534; }
+    .st-spec { background: var(--blue-soft); color: var(--blue); }
+    .st-concept { background: var(--orange-soft); color: #9A3412; }
+
+    .case-card h3 {
+      margin: 12px 0 10px;
+      font-size: 21px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.25;
+    }
+    .case-card p { margin: 0; font-size: 14.5px; line-height: 1.62; color: var(--ink-2); }
+    .case-bullets { margin: 14px 0 0; padding-left: 18px; color: var(--ink-2); font-size: 13.8px; line-height: 1.6; }
+    .case-bullets li { margin-bottom: 6px; }
+    .case-foot {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      padding-top: 14px; border-top: 1px solid var(--line);
+      font-family: var(--mono); font-size: 12px; color: var(--muted);
+    }
+
+    /* ========================================================================
+       SECTION 4: LIVE TIMEZONE OVERLAP + STACK + ENGAGEMENT
+       ======================================================================== */
+    .bento-2 {
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 22px;
+    }
+    .panel {
+      background: var(--surface-solid);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+    .panel h3 { margin: 0 0 10px; font-size: 22px; font-weight: 700; letter-spacing: -0.025em; }
+    .panel p { margin: 0 0 18px; color: var(--ink-2); font-size: 14.5px; line-height: 1.55; }
+
+    .clock-row {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px;
+    }
+    .clock-box {
+      background: var(--bg); border: 1px solid var(--line); border-radius: 16px;
+      padding: 13px 14px;
+    }
+    .clock-city { font-size: 11.5px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .clock-time { font-family: var(--mono); font-size: 21px; font-weight: 700; margin-top: 4px; color: var(--ink); }
+
+    .overlap-bar {
+      background: var(--bg); border-radius: 14px; padding: 14px 16px;
+      border: 1px solid var(--line); font-size: 13.5px; color: var(--ink-2);
+    }
+    .overlap-bar strong { color: var(--ink); }
+
+    .stack-group { margin-bottom: 14px; }
+    .stack-group-lbl { font-family: var(--mono); font-size: 11.5px; color: var(--muted); text-transform: uppercase; margin-bottom: 7px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip {
+      padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 500;
+      background: var(--bg); border: 1px solid var(--line); color: var(--ink);
+    }
+
+    /* ========================================================================
+       SECTION 5: CTA FOOTER
+       ======================================================================== */
+    .cta-box {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 34px;
+      padding: 54px 44px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 64px;
+    }
+    .cta-box h2 {
+      margin: 0 0 14px;
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 800; letter-spacing: -0.035em; line-height: 1.08;
+    }
+    .cta-box p {
+      margin: 0 auto 28px; max-width: 560px; font-size: 16.5px; color: var(--ink-2); line-height: 1.55;
+    }
+    .cta-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    footer {
+      text-align: center; padding: 0 0 42px; font-size: 13px; color: var(--muted);
+    }
+
+    @media (max-width: 920px) {
+      .hero-inner, .cinema-layout, .case-grid, .bento-2 { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero { padding: 108px 0 60px; min-height: auto; }
+      .portrait-stage { margin-top: 12px; }
+      .fb-top { right: 8px; }
+      .fb-bot { left: 8px; }
+      .cinema-track { height: 280vh; }
+      .cinema-sticky { padding: 72px 0 24px; align-items: flex-start; }
+      .scene-stack { min-height: 230px; }
+      .clock-row { grid-template-columns: 1fr; }
+      .cta-box { padding: 36px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-meter" id="scrollMeter"></div>
+
+  <nav class="nav">
+    <a class="nav-brand" href="#top">
+      <img class="nav-avatar" src="avatar.png" alt="Aman Kachaganov" />
+      <span>Aman Kachaganov</span>
+    </a>
+    <div class="nav-links">
+      <a href="#cinema">Architecture Reel</a>
+      <a href="#cases">Verified Work</a>
+      <a href="#collaboration">US/EU Overlap</a>
+      <a href="resume.html" target="_blank" rel="noopener">1-Page ATS PDF ↗</a>
+    </div>
+    <a class="btn btn-primary btn-sm" href="https://www.linkedin.com/in/aman-kachaganov/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
+  </nav>
+
+  <!-- HERO WITH DEPTH PARALLAX -->
+  <header class="hero" id="top">
+    <div class="hero-grid-bg" id="heroGrid"></div>
+    <div class="container hero-inner">
+      <div id="heroCopy">
+        <div class="availability-pill">
+          <span class="pulse-dot"></span>
+          <span>Available for Remote US/EU Roles &amp; Fractional AI Engineering</span>
+        </div>
+        <h1>I engineer AI systems that <span class="accent">don't break</span> when prompts fail.</h1>
+        <p class="hero-lead">
+          <strong>Aman Kachaganov</strong> — Forward Deployed AI Engineer, Systems Automation Architect &amp; CEO at <strong>Jed.ai tech</strong>.
+          I replace fragile agent demos with plain Python, FastAPI, deterministic guardrails, and human-in-the-loop workflows built for real operations.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#cinema">Watch Scroll Reel ↓</a>
+          <a class="btn" href="resume.html" target="_blank" rel="noopener">1-Page ATS Resume (PDF) ↗</a>
+          <a class="btn" href="https://github.com/amankachaganov1-collab" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn" href="https://www.linkedin.com/in/aman-kachaganov/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn" href="https://x.com/amankachaganov" target="_blank" rel="noopener">X ↗</a>
+        </div>
+        <div class="hero-facts">
+          <div>
+            <div class="fact-num">21 / 25 / 35</div>
+            <div class="fact-lbl">Agents · n8n · SQL tables (HBM)</div>
+          </div>
+          <div>
+            <div class="fact-num">90 Docs</div>
+            <div class="fact-lbl">v1.0 Underwriter Spec (EV-003)</div>
+          </div>
+          <div>
+            <div class="fact-num">UTC+6</div>
+            <div class="fact-lbl">Daily US East &amp; EU Overlap</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="portrait-stage" id="portraitStage">
+        <div class="portrait-card">
+          <img class="portrait-img" id="portraitImg" src="avatar.png" alt="Aman Kachaganov — Forward Deployed AI Engineer" />
+        </div>
+        <div class="float-badge fb-top" id="badgeTop">
+          <strong>CEO · Jed.ai tech</strong>
+          <span>Jan 2023 — Present</span>
+        </div>
+        <div class="float-badge fb-bot" id="badgeBot">
+          <strong>Direct B2B / EOR Ready</strong>
+          <span>Deel · Remote.com · Global</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- STICKY SCROLL-CINEMA: VIDEO-LIKE FRAME-BY-FRAME ARCHITECTURE WALKTHROUGH -->
+  <section class="cinema-track" id="cinema">
+    <div class="cinema-sticky">
+      <div class="container cinema-layout">
+        <div>
+          <div class="cinema-eyebrow" id="cinemaEyebrow">01 / 04 · SCROLL ARCHITECTURE REEL</div>
+          <div class="scene-stack">
+            <div class="scene-copy active" data-scene="0">
+              <h2>Prompts describe behavior. Architecture defines the blast radius.</h2>
+              <p>
+                Most AI prototypes look impressive in a notebook and fail in week one of production: unbounded GPU loops, missing documents treated as approvals, and LLM latency breaking payment paths.
+              </p>
+              <div class="scene-tags">
+                <span class="tag">Fail-Closed Design</span>
+                <span class="tag tag-neutral">Zero Black-Box Frameworks</span>
+              </div>
+            </div>
+
+            <div class="scene-copy" data-scene="1">
+              <h2>Hard $0 No-Spend Contracts before the first GPU spins up.</h2>
+              <p>
+                In <strong>Project HBM</strong>, 21 agent contracts and 25 n8n workflows run across 35 PostgreSQL tables with a structural guardrail: no agent can trigger RunPod GPU or API spend without a <code>budget_authorization</code> row, and public publishing is disabled by design.
+              </p>
+              <div class="scene-tags">
+                <span class="tag">EV-002 · Project HBM</span>
+                <span class="tag tag-neutral">21 Agents · 35 SQL Tables</span>
+              </div>
+            </div>
+
+            <div class="scene-copy" data-scene="2">
+              <h2>GRAY as a first-class state in document underwriting.</h2>
+              <p>
+                In <strong>Real Estate AI Underwriter KG</strong> (90-doc v1.0 spec), a 9-domain FastAPI core + isolated RU/KY OCR worker feeds a deterministic 4-state engine: <code>RED / YELLOW / GRAY / GREEN</code>. Missing files stay <code>GRAY</code>, never silently passing as safe.
+              </p>
+              <div class="scene-tags">
+                <span class="tag">EV-003 · Underwriter KG</span>
+                <span class="tag tag-neutral">FastAPI + PDFium + Tesseract</span>
+              </div>
+            </div>
+
+            <div class="scene-copy" data-scene="3">
+              <h2>5-second LLM fallbacks on payment-critical paths.</h2>
+              <p>
+                In a consumer Telegram Mini App &amp; Stars (XTR) billing pilot, LLM text rewriting sits strictly behind a 5s timeout fallback onto 243 deterministic rules — with zero LLM access to idempotent payments, user contacts, or refunds.
+              </p>
+              <div class="scene-tags">
+                <span class="tag">EV-007 · Payments Spec</span>
+                <span class="tag tag-neutral">Idempotent XTR Billing</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="scrubber" aria-label="Jump to architecture scene">
+            <button class="scrub-btn active" type="button" onclick="jumpToScene(0)">01 Problem</button>
+            <button class="scrub-btn" type="button" onclick="jumpToScene(1)">02 Guardrails</button>
+            <button class="scrub-btn" type="button" onclick="jumpToScene(2)">03 Risk Engine</button>
+            <button class="scrub-btn" type="button" onclick="jumpToScene(3)">04 Fallbacks</button>
+          </div>
+        </div>
+
+        <div class="cinema-stage">
+          <canvas id="cinemaCanvas" width="1280" height="848"></canvas>
+          <div class="canvas-hud">
+            <span id="hudLeft">SCROLL TO PLAY ARCHITECTURE</span>
+            <span id="hudRight">0%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VERIFIED WORK & ARCHITECTURE CASE STUDIES -->
+  <section class="section" id="cases">
+    <div class="container">
+      <div class="sec-head">
+        <div class="cinema-eyebrow">VERIFIED PORTFOLIO · ZERO FABRICATED METRICS</div>
+        <h2>Systems engineered with honest boundaries.</h2>
+        <p>
+          Every system below is labeled with its exact verification stage — live operations, completed architecture specifications, or pre-launch designs. No inflated percentages, no fake client logos.
+        </p>
+      </div>
+
+      <div class="case-grid">
+        <article class="case-card">
+          <div>
+            <div class="case-top">
+              <span class="ev-badge">EV-001 · 2023 — Present</span>
+              <span class="st-pill st-live">Active Leadership</span>
+            </div>
+            <h3>Jed.ai tech — CEO &amp; Forward Deployed AI Architect</h3>
+            <p>
+              Leading commercial and operational AI integration across sales, HR screening, customer support, and back-office automation with CRM &amp; P&amp;L alignment.
+            </p>
+            <ul class="case-bullets">
+              <li>Led AI operational review, customer acquisition automation, and digital housekeeping workflows for a regional hospitality resort &amp; SPA.</li>
+              <li>Managed regional market-entry localization (certification authorities, local server hosting, B2B/B2G partner mapping) for an enterprise e-document SaaS platform.</li>
+            </ul>
+          </div>
+          <div class="case-foot">
+            <span>Python · FastAPI · n8n · OpenAI · Claude · DeepSeek</span>
+            <span>Bishkek · Global Remote</span>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div>
+            <div class="case-top">
+              <span class="ev-badge">Internal Build · 2026</span>
+              <span class="st-pill st-live">Live Running System</span>
+            </div>
+            <h3>AI Career OS — Personal AI Operating System &amp; Voice TMA</h3>
+            <p>
+              Built and operate a local-first Python/FastAPI/SQLite autopilot with DeepSeek JSON-mode budget caps, OAuth 2.0 integrations (LinkedIn + X), and an HMAC-locked Telegram Mini App with voice briefings.
+            </p>
+            <ul class="case-bullets">
+              <li>Fail-closed <code>evidence.json</code> verification gate, LinkedIn Little Text Format escaping + post-publish verification, and 2x supersampled PNG visual generation.</li>
+              <li>Automated daily ingestion across <strong>10 public ATS/remote APIs</strong> (Greenhouse, Ashby, Lever, RemoteOK, WWR, Remotive, Himalayas, Jobicy, Arbeitnow, Working Nomads) with <strong>36+ pytest specs</strong>.</li>
+            </ul>
+          </div>
+          <div class="case-foot">
+            <span>Python 3.12 · FastAPI · SQLite · Pydantic v2 · OAuth 2.0</span>
+            <span>36+ pytest specs</span>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div>
+            <div class="case-top">
+              <span class="ev-badge">EV-002 · 2026</span>
+              <span class="st-pill st-spec">Architecture Pack v1.1</span>
+            </div>
+            <h3>Project HBM — Multi-Agent Media Production Harness</h3>
+            <p>
+              Machine-readable multi-agent YouTube production architecture spanning market scanning, claim verification, script QA, scene planning, rights QA, and retention postmortems.
+            </p>
+            <ul class="case-bullets">
+              <li>21 agent contracts (A01–A21), 25 n8n workflow scaffolds (WF01–WF25) with Docker Compose, and a 35-table PostgreSQL/Supabase migration.</li>
+              <li>Structural no-spend RunPod GPU job contract + model allowlist; <code>public_publish_workflow: null</code> enforces human upload gates.</li>
+            </ul>
+          </div>
+          <div class="case-foot">
+            <span>n8n · PostgreSQL · Docker · RunPod</span>
+            <a href="https://www.youtube.com/@HiddenBusinessMachines" target="_blank" rel="noopener" style="color:var(--blue);text-decoration:none;font-weight:600;">@HiddenBusinessMachines ↗</a>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div>
+            <div class="case-top">
+              <span class="ev-badge">EV-003 · 2026</span>
+              <span class="st-pill st-spec">90-Doc Engineering Spec v1.0</span>
+            </div>
+            <h3>Real Estate AI Underwriter KG — Document Risk Passport</h3>
+            <p>
+              Human-reviewed pre-deposit legal &amp; document verification system for secondary-market apartments checking title extracts, deeds, technical passports, and cadastre records.
+            </p>
+            <ul class="case-bullets">
+              <li>9-domain modular FastAPI monolith + isolated local RU/KY OCR worker (PDFium + Tesseract <code>rus+kir</code> + SHA-256 integrity hashing).</li>
+              <li>Deterministic 4-state risk engine (<code>RED / YELLOW / GRAY / GREEN</code>) that keeps working for human reviewers even when AI is offline.</li>
+            </ul>
+          </div>
+          <div class="case-foot">
+            <span>FastAPI · PDFium · Tesseract · C4/ER Specs</span>
+            <span>Entering Phase 00 Prototype</span>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div>
+            <div class="case-top">
+              <span class="ev-badge">EV-007 · 2026</span>
+              <span class="st-pill st-spec">Pre-Launch Pilot Spec</span>
+            </div>
+            <h3>Consumer Telegram Mini App &amp; Stars Billing Architecture</h3>
+            <p>
+              Re-architected a hype-heavy consumer concept into a clean, verifiable 10-day alpha / 20-day paid pilot specification (12-page tech spec, 18-page strategy, 12-month cohort model).
+            </p>
+            <ul class="case-bullets">
+              <li>Single-backend React/TS TMA + FastAPI + PostgreSQL transactional outbox with server-side HMAC <code>initData</code> verification and idempotent XTR refunds.</li>
+              <li>LLM text rewriting strictly isolated behind a 5s timeout fallback onto 243 deterministic template rules.</li>
+            </ul>
+          </div>
+          <div class="case-foot">
+            <span>React/TS · FastAPI · PostgreSQL · Telegram Stars</span>
+            <span>9 E2E Acceptance Specs</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE TIMEZONE OVERLAP + TECHNICAL STACK -->
+  <section class="section" style="padding-top:0;" id="collaboration">
+    <div class="container bento-2">
+      <div class="panel">
+        <div class="cinema-eyebrow">GLOBAL REMOTE COLLABORATION</div>
+        <h3>Live US East &amp; Europe Overlap</h3>
+        <p>
+          Based in Bishkek, Kyrgyzstan (UTC+6). Structured for high-trust async engineering with daily live overlap windows for US East Coast and European teams.
+        </p>
+
+        <div class="clock-row">
+          <div class="clock-box">
+            <div class="clock-city">New York (ET)</div>
+            <div class="clock-time" id="clkNY">--:--</div>
+          </div>
+          <div class="clock-box">
+            <div class="clock-city">Berlin / EU (CET)</div>
+            <div class="clock-time" id="clkEU">--:--</div>
+          </div>
+          <div class="clock-box">
+            <div class="clock-city">Bishkek (UTC+6)</div>
+            <div class="clock-time" id="clkKG">--:--</div>
+          </div>
+        </div>
+
+        <div class="overlap-bar">
+          <strong>Live Overlap Window:</strong> 08:00–12:00 ET / 14:00–18:00 CET (19:00–23:00 Bishkek).<br />
+          <strong>Engagement Formats:</strong> Full-time Remote (B2B Contractor / Deel / Remote.com EOR) or Fractional Forward Deployed AI Engineering.<br />
+          <strong>Languages:</strong> English (Working Proficiency B2) · Russian (C2) · Kyrgyz (Native).
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="cinema-eyebrow">PRODUCTION TOOLKIT</div>
+        <h3>Boring, Auditable Stack</h3>
+        <p>I favor transparent Python code, typed schemas, and SQL state machines over fragile black-box chains.</p>
+
+        <div class="stack-group">
+          <div class="stack-group-lbl">Backend &amp; Data</div>
+          <div class="chips">
+            <span class="chip">Python 3.12</span>
+            <span class="chip">FastAPI</span>
+            <span class="chip">Pydantic v2</span>
+            <span class="chip">PostgreSQL</span>
+            <span class="chip">SQLite</span>
+            <span class="chip">Docker Compose</span>
+            <span class="chip">REST / Webhooks</span>
+          </div>
+        </div>
+
+        <div class="stack-group">
+          <div class="stack-group-lbl">AI &amp; Orchestration</div>
+          <div class="chips">
+            <span class="chip">OpenAI / Claude</span>
+            <span class="chip">DeepSeek JSON-Mode</span>
+            <span class="chip">Gemini / Google Flow</span>
+            <span class="chip">n8n Workflows</span>
+            <span class="chip">RAG &amp; OCR (Tesseract / PDFium)</span>
+            <span class="chip">RunPod GPU Contracts</span>
+          </div>
+        </div>
+
+        <div class="stack-group" style="margin-bottom:0;">
+          <div class="stack-group-lbl">Reliability Patterns</div>
+          <div class="chips">
+            <span class="chip">Deterministic State Machines</span>
+            <span class="chip">Budget Guardrails</span>
+            <span class="chip">HMAC Auth</span>
+            <span class="chip">Human-in-the-Loop Queues</span>
+            <span class="chip">pytest Automation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FOOTER -->
+  <section class="container" id="contact">
+    <div class="cta-box">
+      <div class="cinema-eyebrow">LET'S BUILD RELIABLE AI</div>
+      <h2>Hiring a Forward Deployed AI Engineer or Systems Architect?</h2>
+      <p>
+        Send me the architectural bottleneck you're trying to ship. Happy to jump on a 20-minute technical intro during US East morning or EU afternoon hours.
+      </p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="mailto:aman.kachaganov1@gmail.com">Email: aman.kachaganov1@gmail.com</a>
+        <a class="btn" href="https://github.com/amankachaganov1-collab" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn" href="https://www.linkedin.com/in/aman-kachaganov/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn" href="https://x.com/amankachaganov" target="_blank" rel="noopener">X (@amankachaganov) ↗</a>
+        <a class="btn" href="resume.html" target="_blank" rel="noopener">1-Page ATS PDF ↗</a>
+      </div>
+    </div>
+    <footer>
+      Aman Kachaganov · Forward Deployed AI Engineer · CEO, Jed.ai tech · Bishkek (Remote US/EU)
+    </footer>
+  </section>
+
+  <script>
+    // =========================================================================
+    // 1. Live World Clocks (NY / Berlin / Bishkek)
+    // =========================================================================
+    function updateClocks() {
+      const now = new Date();
+      const fmt = (tz) => new Intl.DateTimeFormat('en-GB', {
+        timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: false
+      }).format(now);
+      document.getElementById('clkNY').textContent = fmt('America/New_York');
+      document.getElementById('clkEU').textContent = fmt('Europe/Berlin');
+      document.getElementById('clkKG').textContent = fmt('Asia/Bishkek');
+    }
+    updateClocks();
+    setInterval(updateClocks, 15000);
+
+    // =========================================================================
+    // 2. Reveal Observer for Case Study Cards
+    // =========================================================================
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.case-card').forEach(c => io.observe(c));
+
+    // =========================================================================
+    // 3. Smooth Scroll-Driven Parallax + 60fps Video-Like Canvas Engine
+    // =========================================================================
+    const canvas = document.getElementById('cinemaCanvas');
+    const ctx = canvas.getContext('2d');
+    const cinemaTrack = document.getElementById('cinema');
+    const scenes = Array.from(document.querySelectorAll('.scene-copy'));
+    const scrubBtns = Array.from(document.querySelectorAll('.scrub-btn'));
+    const eyebrow = document.getElementById('cinemaEyebrow');
+    const hudLeft = document.getElementById('hudLeft');
+    const hudRight = document.getElementById('hudRight');
+    const scrollMeter = document.getElementById('scrollMeter');
+
+    const heroGrid = document.getElementById('heroGrid');
+    const portraitImg = document.getElementById('portraitImg');
+    const badgeTop = document.getElementById('badgeTop');
+    const badgeBot = document.getElementById('badgeBot');
+
+    let targetProgress = 0;
+    let smoothProgress = 0;
+    let activeScene = -1;
+    let clockT = 0;
+
+    function jumpToScene(idx) {
+      const rect = cinemaTrack.getBoundingClientRect();
+      const trackTop = window.scrollY + rect.top;
+      const scrollable = Math.max(1, cinemaTrack.offsetHeight - window.innerHeight);
+      const frac = [0.05, 0.34, 0.62, 0.90][idx] || 0;
+      window.scrollTo({ top: trackTop + scrollable * frac, behavior: 'smooth' });
+    }
+
+    function computeScrollProgress() {
+      const docMax = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      scrollMeter.style.width = ((window.scrollY / docMax) * 100).toFixed(2) + '%';
+
+      // Subtle multi-layer Hero parallax
+      const sy = window.scrollY;
+      if (sy < window.innerHeight * 1.4) {
+        heroGrid.style.transform = `translate3d(0, ${(sy * 0.18).toFixed(1)}px, 0)`;
+        portraitImg.style.transform = `scale(${(1 + sy * 0.00018).toFixed(4)}) translate3d(0, ${(sy * -0.05).toFixed(1)}px, 0)`;
+        badgeTop.style.transform = `translate3d(0, ${(sy * -0.11).toFixed(1)}px, 0)`;
+        badgeBot.style.transform = `translate3d(0, ${(sy * -0.17).toFixed(1)}px, 0)`;
+      }
+
+      // Cinema track 0.0 -> 1.0
+      const rect = cinemaTrack.getBoundingClientRect();
+      const scrollable = Math.max(1, cinemaTrack.offsetHeight - window.innerHeight);
+      targetProgress = Math.max(0, Math.min(1, -rect.top / scrollable));
+    }
+
+    window.addEventListener('scroll', computeScrollProgress, { passive: true });
+    computeScrollProgress();
+
+    function roundRect(x, y, w, h, r, fill, stroke, lw = 2) {
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, r);
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+    }
+
+    function drawCinemaFrame(p, t) {
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      // Subtle architectural grid shifting slightly with scroll (parallax camera pan)
+      ctx.fillStyle = '#FAFAFC';
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = 'rgba(29,29,31,0.06)';
+      const offsetX = -(p * 120) % 40;
+      for (let gx = offsetX; gx < W; gx += 40) {
+        for (let gy = 20; gy < H; gy += 40) {
+          ctx.beginPath(); ctx.arc(gx, gy, 1.5, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      // Scene index 0..3 & local blend progress 0..1
+      const sceneIdx = p < 0.25 ? 0 : (p < 0.52 ? 1 : (p < 0.78 ? 2 : 3));
+      const localP = sceneIdx === 0 ? p / 0.25 : (sceneIdx === 1 ? (p - 0.25) / 0.27 : (sceneIdx === 2 ? (p - 0.52) / 0.26 : (p - 0.78) / 0.22));
+      const lp = Math.max(0, Math.min(1, localP));
+
+      if (sceneIdx !== activeScene) {
+        activeScene = sceneIdx;
+        scenes.forEach((s, i) => s.classList.toggle('active', i === sceneIdx));
+        scrubBtns.forEach((b, i) => b.classList.toggle('active', i === sceneIdx));
+        const names = [
+          '01 / 04 · WHY PROMPTS ALONE FAIL',
+          '02 / 04 · PROJECT HBM · NO-SPEND GUARDRAILS',
+          '03 / 04 · UNDERWRITER KG · 4-STATE RISK ENGINE',
+          '04 / 04 · TELEGRAM STARS · 5S FALLBACK PATH'
+        ];
+        eyebrow.textContent = names[sceneIdx];
+      }
+      hudLeft.textContent = ['SCENE 01 · UNBOUNDED LLM', 'SCENE 02 · BUDGET CONTRACT', 'SCENE 03 · DETERMINISTIC RISK', 'SCENE 04 · PAYMENT ISOLATION'][sceneIdx];
+      hudRight.textContent = Math.round(p * 100) + '%';
+
+      // Top clean header inside canvas
+      roundRect(44, 34, W - 88, 56, 16, '#FFFFFF', 'rgba(29,29,31,0.08)', 1.5);
+      const dots = ['#FF5F56', '#FFBD2E', '#27C93F'];
+      dots.forEach((c, i) => { ctx.beginPath(); ctx.fillStyle = c; ctx.arc(74 + i * 20, 62, 6, 0, Math.PI * 2); ctx.fill(); });
+      ctx.fillStyle = '#6E6E73';
+      ctx.font = '600 18px "JetBrains Mono", monospace';
+      ctx.fillText(hudLeft.textContent, 148, 68);
+
+      // SCENE 0: Unbounded Prompt Chaos vs Structured Boundary
+      if (sceneIdx === 0) {
+        const cx = 310, cy = 430;
+        const targets = [
+          { x: 930, y: 230, lbl: 'RUNAWAY GPU SPEND', sub: 'No budget_authorization gate', col: '#DC2626', bg: '#FEE2E2' },
+          { x: 930, y: 430, lbl: 'FALSE GREEN APPROVAL', sub: 'Missing PDFs treated as valid', col: '#D97706', bg: '#FEF3C7' },
+          { x: 930, y: 630, lbl: 'CHECKOUT TIMEOUT', sub: 'Slow LLM blocks <10s payment', col: '#DC2626', bg: '#FEE2E2' },
+        ];
+        targets.forEach((tg, i) => {
+          ctx.beginPath();
+          ctx.moveTo(cx + 120, cy);
+          ctx.bezierCurveTo(540, cy, 620, tg.y, tg.x - 190, tg.y);
+          ctx.strokeStyle = 'rgba(220, 38, 38, 0.28)';
+          ctx.lineWidth = 3.5;
+          ctx.setLineDash([10, 8]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Animated travelling packet along bezier synced to scroll + subtle time
+          const u = (lp * 0.8 + (t * 0.25 + i * 0.33)) % 1;
+          const px = (1-u)**3*(cx+120) + 3*(1-u)**2*u*540 + 3*(1-u)*u**2*620 + u**3*(tg.x-190);
+          const py = (1-u)**3*cy + 3*(1-u)**2*u*cy + 3*(1-u)*u**2*tg.y + u**3*tg.y;
+          ctx.beginPath(); ctx.fillStyle = tg.col; ctx.arc(px, py, 8, 0, Math.PI * 2); ctx.fill();
+
+          roundRect(tg.x - 190, tg.y - 54, 380, 108, 22, '#FFFFFF', tg.col, 2);
+          roundRect(tg.x - 166, tg.y - 34, 16, 16, 8, tg.col);
+          ctx.fillStyle = tg.col; ctx.font = '700 18px "JetBrains Mono", monospace';
+          ctx.fillText(tg.lbl, tg.x - 138, tg.y - 20);
+          ctx.fillStyle = '#515154'; ctx.font = '500 18px "Inter", sans-serif';
+          ctx.fillText(tg.sub, tg.x - 166, tg.y + 22);
+        });
+
+        // Central LLM Prompt Node
+        roundRect(cx - 140, cy - 78, 260, 156, 26, '#FFFFFF', '#1D1D1F', 2.5);
+        ctx.fillStyle = '#1D1D1F'; ctx.font = '700 22px "Inter", sans-serif';
+        ctx.fillText('Unbounded', cx - 102, cy - 16);
+        ctx.fillText('LLM Prompt', cx - 102, cy + 16);
+        ctx.fillStyle = '#DC2626'; ctx.font = '600 15px "JetBrains Mono", monospace';
+        ctx.fillText('NO HARD GUARDRAILS', cx - 102, cy + 48);
+      }
+
+      // SCENE 1: Project HBM — 21 Agent Grid Locked Behind $0 Budget Contract
+      else if (sceneIdx === 1) {
+        // Left: 21 Agent Nodes snapping into order with lp
+        ctx.fillStyle = '#6E6E73'; ctx.font = '700 16px "JetBrains Mono", monospace';
+        ctx.fillText('21 AGENT CONTRACTS (A01–A21)', 78, 154);
+        for (let i = 0; i < 21; i++) {
+          const col = i % 3, row = Math.floor(i / 3);
+          const x = 78 + col * 114, y = 180 + row * 82;
+          const active = i / 21 <= lp + 0.12;
+          roundRect(x, y, 98, 62, 14, active ? '#EEF6FF' : '#FFFFFF', active ? '#0071E3' : 'rgba(29,29,31,0.12)', 2);
+          ctx.fillStyle = active ? '#0071E3' : '#86868B';
+          ctx.font = '700 17px "JetBrains Mono", monospace';
+          ctx.fillText('A' + String(i + 1).padStart(2, '0'), x + 28, y + 38);
+        }
+
+        // Center Guardrail Gate
+        const gx = 490;
+        roundRect(gx, 180, 290, 558, 28, '#FFFFFF', '#0071E3', 3);
+        roundRect(gx + 24, 210, 242, 46, 23, 'rgba(0,113,227,0.11)');
+        ctx.fillStyle = '#0071E3'; ctx.font = '700 16px "JetBrains Mono", monospace';
+        ctx.fillText('HARD GUARDRAIL GATE', gx + 48, 239);
+
+        const checks = [
+          ['budget_authorization', 'REQUIRED ($0 DEFAULT)', '#28A745'],
+          ['RunPod GPU Allowlist', 'STRUCTURAL LOCK', '#0071E3'],
+          ['public_publish_workflow', 'NULL (HUMAN ONLY)', '#D97706'],
+          ['Postgres Schema', '35 TABLES · 25 n8n', '#1D1D1F'],
+        ];
+        checks.forEach((ck, idx) => {
+          const cy = 292 + idx * 106;
+          const reveal = lp > idx * 0.2;
+          roundRect(gx + 22, cy, 246, 84, 16, reveal ? '#F5F5F7' : '#FAFAFC', reveal ? ck[2] : 'rgba(0,0,0,0.08)', 1.8);
+          ctx.fillStyle = '#1D1D1F'; ctx.font = '700 16px "JetBrains Mono", monospace';
+          ctx.fillText(ck[0], gx + 36, cy + 34);
+          ctx.fillStyle = ck[2]; ctx.font = '600 14px "Inter", sans-serif';
+          ctx.fillText(ck[1], gx + 36, cy + 62);
+        });
+
+        // Right Output: Private Human Approval Queue
+        roundRect(860, 290, 344, 320, 28, '#FFFFFF', '#28A745', 2.5);
+        ctx.fillStyle = '#28A745'; ctx.font = '700 16px "JetBrains Mono", monospace';
+        ctx.fillText('APPROVED OUTPUT', 892, 340);
+        ctx.fillStyle = '#1D1D1F'; ctx.font = '700 24px "Inter", sans-serif';
+        ctx.fillText('Private Upload +', 892, 392);
+        ctx.fillText('Human Review', 892, 424);
+        ctx.fillStyle = '#515154'; ctx.font = '500 17px "Inter", sans-serif';
+        ctx.fillText('No prompt can talk past', 892, 478);
+        ctx.fillText('a missing budget row.', 892, 504);
+
+        // Animated flow connector
+        ctx.beginPath(); ctx.moveTo(426, 450); ctx.lineTo(gx, 450); ctx.moveTo(gx + 290, 450); ctx.lineTo(860, 450);
+        ctx.strokeStyle = '#0071E3'; ctx.lineWidth = 3; ctx.stroke();
+      }
+
+      // SCENE 2: Underwriter KG — OCR Pipeline -> RED / YELLOW / GRAY / GREEN
+      else if (sceneIdx === 2) {
+        // Left: Docs + Local OCR Worker
+        roundRect(68, 220, 310, 440, 26, '#FFFFFF', 'rgba(29,29,31,0.14)', 2);
+        ctx.fillStyle = '#0071E3'; ctx.font = '700 15px "JetBrains Mono", monospace';
+        ctx.fillText('LOCAL OCR WORKER', 96, 266);
+        const docs = ['Title Extract (RU/KY)', 'Ownership Deed', 'Technical Passport', 'Cadastre Record', 'SHA-256 Hash Check'];
+        docs.forEach((d, i) => {
+          const dy = 296 + i * 68;
+          roundRect(92, dy, 262, 52, 13, '#F5F5F7', 'rgba(0,0,0,0.06)', 1.2);
+          ctx.fillStyle = '#1D1D1F'; ctx.font = '600 16px "Inter", sans-serif';
+          ctx.fillText(d, 112, dy + 32);
+        });
+
+        // Center: FastAPI 9-Domain Deterministic Engine
+        roundRect(458, 290, 260, 300, 28, '#FFFFFF', '#0071E3', 2.8);
+        ctx.fillStyle = '#0071E3'; ctx.font = '700 15px "JetBrains Mono", monospace';
+        ctx.fillText('FASTAPI · 9 DOMAINS', 494, 344);
+        ctx.fillStyle = '#1D1D1F'; ctx.font = '800 24px "Inter", sans-serif';
+        ctx.fillText('Deterministic', 494, 404);
+        ctx.fillText('Risk Engine', 494, 438);
+        ctx.fillStyle = '#515154'; ctx.font = '500 16px "Inter", sans-serif';
+        ctx.fillText('Works even when', 494, 492);
+        ctx.fillText('AI is offline.', 494, 518);
+
+        // Right: 4 Explicit Risk States
+        const states = [
+          { name: 'RED', desc: 'Confirmed legal blocker — never hidden', col: '#DC2626', bg: '#FEE2E2' },
+          { name: 'YELLOW', desc: 'Requires lawyer follow-up check', col: '#D97706', bg: '#FEF3C7' },
+          { name: 'GRAY', desc: 'Missing docs stay GRAY — never GREEN', col: '#4B5563', bg: '#E5E7EB' },
+          { name: 'GREEN', desc: 'All mandatory rules explicitly passed', col: '#16A34A', bg: '#DCFCE7' },
+        ];
+        states.forEach((st, i) => {
+          const sy = 175 + i * 136;
+          const scaleIn = Math.max(0, Math.min(1, (lp * 1.4) - i * 0.15));
+          const xOff = (1 - scaleIn) * 40;
+          ctx.beginPath(); ctx.moveTo(718, 440); ctx.bezierCurveTo(765, 440, 775, sy + 52, 815 + xOff, sy + 52);
+          ctx.strokeStyle = st.col; ctx.lineWidth = 2.6; ctx.stroke();
+
+          roundRect(815 + xOff, sy, 396, 108, 22, '#FFFFFF', st.col, 2.2);
+          roundRect(838 + xOff, sy + 20, 108, 34, 17, st.bg);
+          ctx.fillStyle = st.col; ctx.font = '700 16px "JetBrains Mono", monospace';
+          ctx.fillText(st.name, 860 + xOff, sy + 43);
+          ctx.fillStyle = '#515154'; ctx.font = '500 16.5px "Inter", sans-serif';
+          ctx.fillText(st.desc, 838 + xOff, sy + 82);
+        });
+
+        ctx.beginPath(); ctx.moveTo(378, 440); ctx.lineTo(458, 440);
+        ctx.strokeStyle = '#0071E3'; ctx.lineWidth = 3; ctx.stroke();
+      }
+
+      // SCENE 3: 5-Second LLM Fallback & Idempotent Payment Isolation
+      else {
+        // Top Lane: Idempotent Payments (Zero LLM Access)
+        roundRect(74, 158, 1132, 210, 26, '#FFFFFF', '#28A745', 2.5);
+        roundRect(104, 188, 300, 38, 19, '#DCFCE7');
+        ctx.fillStyle = '#166534'; ctx.font = '700 15px "JetBrains Mono", monospace';
+        ctx.fillText('ZERO LLM ACCESS · BILLING', 128, 213);
+        const paySteps = ['Pre-Checkout (<10s)', 'Unique charge_id', 'Transactional Outbox', 'Auto refundStarPayment'];
+        paySteps.forEach((ps, i) => {
+          const px = 104 + i * 270;
+          roundRect(px, 250, 244, 86, 16, '#F5F5F7', 'rgba(40,167,69,0.28)', 1.8);
+          ctx.fillStyle = '#1D1D1F'; ctx.font = '600 17px "Inter", sans-serif';
+          ctx.fillText(ps, px + 18, 300);
+          if (i < 3) {
+            ctx.beginPath(); ctx.moveTo(px + 244, 293); ctx.lineTo(px + 270, 293);
+            ctx.strokeStyle = '#28A745'; ctx.lineWidth = 3; ctx.stroke();
+          }
+        });
+
+        // Bottom Lane: 5-Second Timeout Gate -> 243 Deterministic Rules
+        roundRect(74, 420, 1132, 330, 26, '#FFFFFF', '#0071E3', 2.5);
+        roundRect(104, 450, 326, 38, 19, 'rgba(0,113,227,0.11)');
+        ctx.fillStyle = '#0071E3'; ctx.font = '700 15px "JetBrains Mono", monospace';
+        ctx.fillText('ISOLATED LLM + 5s FALLBACK', 128, 475);
+
+        // Live simulated countdown ring synced with scroll progress
+        const sec = (lp * 5.0).toFixed(1);
+        const tripped = lp > 0.55;
+        roundRect(104, 520, 280, 180, 22, '#F5F5F7', tripped ? '#D97706' : '#0071E3', 2.2);
+        ctx.fillStyle = '#1D1D1F'; ctx.font = '700 19px "Inter", sans-serif';
+        ctx.fillText('LLM Rewriter', 132, 566);
+        ctx.fillStyle = tripped ? '#D97706' : '#0071E3';
+        ctx.font = '700 44px "JetBrains Mono", monospace';
+        ctx.fillText(sec + 's / 5.0s', 132, 632);
+        ctx.fillStyle = '#515154'; ctx.font = '600 15px "Inter", sans-serif';
+        ctx.fillText(tripped ? 'Timeout -> Fallback Active' : 'Within SLA Budget', 132, 672);
+
+        // Deterministic 243-Rule Fallback Box
+        roundRect(500, 520, 672, 180, 22, tripped ? '#EEF6FF' : '#F5F5F7', tripped ? '#0071E3' : 'rgba(0,0,0,0.1)', 2.5);
+        ctx.fillStyle = '#0071E3'; ctx.font = '700 16px "JetBrains Mono", monospace';
+        ctx.fillText('DETERMINISTIC FALLBACK ENGINE', 534, 566);
+        ctx.fillStyle = '#1D1D1F'; ctx.font = '800 26px "Inter", sans-serif';
+        ctx.fillText('243-Combination Rule Templates', 534, 616);
+        ctx.fillStyle = '#515154'; ctx.font = '500 18px "Inter", sans-serif';
+        ctx.fillText('Instant response · Zero user-facing crashes · 9 E2E acceptance specs', 534, 662);
+
+        ctx.beginPath(); ctx.moveTo(384, 610); ctx.lineTo(500, 610);
+        ctx.strokeStyle = tripped ? '#D97706' : '#0071E3'; ctx.lineWidth = 4; ctx.stroke();
+      }
+    }
+
+    function animate() {
+      smoothProgress += (targetProgress - smoothProgress) * 0.09;
+      clockT += 0.016;
+      drawCinemaFrame(smoothProgress, clockT);
+      requestAnimationFrame(animate);
+    }
+    requestAnimationFrame(animate);
+  </script>
+</body>
+</html>

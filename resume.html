@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aman Kachaganov — 1-Page ATS Resume (Forward Deployed AI Engineer)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #111827;
+      --body: #27272A;
+      --muted: #52525B;
+      --accent: #0E7490;
+      --line: #CBD5E1;
+      --box-bg: #F8FAFC;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      background: #E5E7EB;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--body);
+      -webkit-font-smoothing: antialiased;
+    }
+    .toolbar {
+      max-width: 820px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .tb-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 9px 16px; border-radius: 999px; font-family: inherit;
+      font-size: 13.5px; font-weight: 600; text-decoration: none; cursor: pointer;
+      border: 1px solid #CBD5E1; background: #FFF; color: var(--ink);
+    }
+    .tb-primary { background: var(--accent); color: #FFF; border-color: transparent; }
+
+    /* Strict Single-Column A4 / US Letter ATS Page */
+    .page {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      padding: 34px 40px 32px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.10);
+      border-radius: 4px;
+    }
+
+    .hdr-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .hdr-name {
+      margin: 0;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+    .hdr-role {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .hdr-meta {
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: var(--body);
+      line-height: 1.55;
+    }
+    .hdr-meta strong { color: var(--ink); }
+    .hdr-meta a { color: var(--muted); text-decoration: none; }
+    .hdr-rule {
+      height: 2px;
+      background: var(--accent);
+      margin: 10px 0 14px;
+    }
+
+    .sec-title {
+      margin: 14px 0 6px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .summary {
+      margin: 0 0 12px;
+      font-size: 11.8px;
+      line-height: 1.5;
+      color: var(--body);
+    }
+
+    /* Core Competencies Table (High-ATS-Match Format) */
+    .skills-box {
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      background: var(--box-bg);
+      padding: 9px 12px;
+      margin-bottom: 14px;
+    }
+    .skill-row {
+      display: grid;
+      grid-template-columns: 162px 1fr;
+      gap: 10px;
+      font-size: 11.3px;
+      line-height: 1.48;
+      margin-bottom: 5px;
+    }
+    .skill-row:last-child { margin-bottom: 0; }
+    .skill-cat { font-weight: 700; color: var(--ink); }
+    .skill-val b { color: var(--accent); font-weight: 700; }
+
+    /* Experience Entries */
+    .exp-block { margin-bottom: 12px; }
+    .exp-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .exp-title { font-size: 12.6px; font-weight: 700; color: var(--ink); }
+    .exp-title span { color: var(--accent); font-weight: 700; }
+    .exp-date { font-size: 11.3px; color: var(--muted); font-weight: 500; }
+    .exp-ctx {
+      font-size: 11.2px;
+      font-style: italic;
+      color: var(--muted);
+      margin: 2px 0 5px;
+    }
+    .exp-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 11.5px;
+      line-height: 1.48;
+    }
+    .exp-list li { margin-bottom: 4px; }
+    .exp-list b { color: var(--ink); font-weight: 700; }
+    .exp-list .hl { color: var(--accent); font-weight: 700; }
+
+    .foot-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      font-size: 11.3px;
+      line-height: 1.48;
+    }
+    .foot-grid strong { color: var(--ink); display: block; }
+
+    @media print {
+      @page { size: letter; margin: 0.35in; }
+      body { background: #FFF; padding: 0; }
+      .toolbar { display: none !important; }
+      .page { box-shadow: none; padding: 0; max-width: none; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a class="tb-btn" href="/portfolio">← Back to Interactive Portfolio</a>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="tb-btn tb-primary" type="button" onclick="window.print()">Download / Save as 1-Page PDF</button>
+    </div>
+  </div>
+
+  <main class="page">
+    <header>
+      <div class="hdr-top">
+        <h1 class="hdr-name">Aman Kachaganov</h1>
+        <div class="hdr-role">Forward Deployed AI Engineer &amp; Systems Architect</div>
+      </div>
+      <div class="hdr-meta">
+        <strong>Location:</strong> Bishkek, Kyrgyzstan (UTC+6 · Daily US East &amp; EU Overlap) &nbsp;·&nbsp;
+        <strong>Availability:</strong> Remote (B2B Contractor / Deel / Remote.com EOR)<br />
+        <a href="mailto:aman.kachaganov1@gmail.com">aman.kachaganov1@gmail.com</a> &nbsp;·&nbsp;
+        <a href="https://aman-cv-sandy.vercel.app/">aman-cv-sandy.vercel.app</a> &nbsp;·&nbsp;
+        <a href="https://www.linkedin.com/in/aman-kachaganov/">linkedin.com/in/aman-kachaganov</a> &nbsp;·&nbsp;
+        <a href="https://github.com/amankachaganov1-collab">github.com/amankachaganov1-collab</a> &nbsp;·&nbsp;
+        <a href="https://x.com/amankachaganov">x.com/amankachaganov</a>
+      </div>
+      <div class="hdr-rule"></div>
+    </header>
+
+    <section>
+      <h2 class="sec-title">Professional Summary</h2>
+      <p class="summary">
+        Forward Deployed AI Engineer, Systems Automation Architect, and CEO of Jed.ai tech with hands-on leadership building reliability-first AI workflows, CRM/API integrations, and deterministic backend infrastructure for commercial and operational teams. Specializes in replacing fragile agent prototypes with auditable Python, FastAPI, PostgreSQL/SQLite, and n8n architectures backed by strict budget guardrails, human-in-the-loop queues, and fallback state machines.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="sec-title">Core Competencies &amp; Tech Stack</h2>
+      <div class="skills-box">
+        <div class="skill-row">
+          <div class="skill-cat">Backend &amp; Infrastructure:</div>
+          <div class="skill-val"><b>Python 3.12</b>, <b>FastAPI</b>, <b>Pydantic v2</b>, PostgreSQL, SQLite, Docker Compose, REST APIs, Webhooks, OAuth 2.0 PKCE, GCP, Firebase</div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-cat">AI Systems &amp; Orchestration:</div>
+          <div class="skill-val"><b>Deterministic State Machines</b>, <b>n8n Workflows</b>, OpenAI, Claude, DeepSeek JSON-Mode, Gemini, RAG, Local OCR (PDFium, Tesseract), RunPod GPU Contracts</div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-cat">Reliability &amp; Delivery:</div>
+          <div class="skill-val"><b>Human-in-the-Loop Queues</b>, No-Spend Budget Guardrails, HMAC-SHA256 Auth, Automated Testing (<b>pytest</b>), CRM &amp; P&amp;L Analytics Alignment</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="sec-title">Professional Experience</h2>
+
+      <div class="exp-block">
+        <div class="exp-head">
+          <div class="exp-title">Jed.ai tech — <span>CEO &amp; Forward Deployed AI Systems Architect</span></div>
+          <div class="exp-date">Jan 2023 – Present</div>
+        </div>
+        <div class="exp-ctx">AI workflow automation &amp; systems consultancy transforming commercial, sales, HR, and back-office operations.</div>
+        <ul class="exp-list">
+          <li>Architected and deployed AI-assisted operational workflows across <b>sales, HR screening, customer support, and back-office teams</b>, aligning CRM data pipelines with end-to-end P&amp;L analytics.</li>
+          <li>Led AI operational review, customer acquisition workflow automation, and digital housekeeping checklist systems for a <b>regional hospitality resort &amp; SPA</b>.</li>
+          <li>Directed regional market-entry technical setup for an <b>enterprise e-document SaaS platform</b>, covering regulatory localization (certification authorities, local server hosting) and B2B/B2G partner architecture.</li>
+        </ul>
+      </div>
+
+      <div class="exp-block">
+        <div class="exp-head">
+          <div class="exp-title">AI Career OS — <span>Creator &amp; Principal Systems Engineer (Live System)</span></div>
+          <div class="exp-date">2026</div>
+        </div>
+        <div class="exp-ctx">Local-first AI operating system &amp; mobile Telegram Mini App running daily content pipelines, ATS job discovery, and voice briefings.</div>
+        <ul class="exp-list">
+          <li>Engineered a <span class="hl">Python 3.12 / FastAPI / SQLite</span> autopilot integrating official <b>LinkedIn Posts &amp; Images API</b> (including Little Text Format escaping and post-publish verification) and <b>X API v2</b> media uploads.</li>
+          <li>Built a zero-trust <span class="hl">Telegram Mini App</span> secured with server-side <b>HMAC-SHA256</b> initData verification, Russian neural voice briefings, and a fail-closed <code>evidence.json</code> fact-checking gate.</li>
+          <li>Automated daily ingestion across <b>10 public ATS/remote APIs</b> (Greenhouse, Ashby, Lever, RemoteOK, WWR, Remotive, Arbeitnow, Himalayas, Jobicy, Working Nomads) with zero-cost pre-LLM geo filtering and <b>36+ automated pytest tests</b>.</li>
+        </ul>
+      </div>
+
+      <div class="exp-block">
+        <div class="exp-head">
+          <div class="exp-title">Independent Architecture Packages — <span>Lead AI Systems Architect</span></div>
+          <div class="exp-date">2026</div>
+        </div>
+        <div class="exp-ctx">Completed machine-readable engineering specifications &amp; database/workflow scaffolds ready for cloud deployment.</div>
+        <ul class="exp-list">
+          <li><b>Project HBM (v1.1 Multi-Agent Harness):</b> Delivered <b>21 agent contracts (A01–A21)</b>, <b>25 n8n workflow scaffolds</b> with Docker Compose, a <b>35-table PostgreSQL/Supabase migration</b>, and a <b>$0 no-spend RunPod GPU contract</b> with human-only publishing gates.</li>
+          <li><b>Real Estate AI Underwriter KG (90-Doc v1.0 Spec):</b> Architected a <b>9-domain FastAPI core</b> + isolated <b>RU/KY OCR worker</b> (PDFium + Tesseract + SHA-256) and deterministic <b>4-state risk engine (RED / YELLOW / GRAY / GREEN)</b> where missing files stay <b>GRAY</b> and human review works offline.</li>
+          <li><b>Consumer Telegram Mini App &amp; Stars Billing Spec:</b> Designed single-backend React/TS + FastAPI + PostgreSQL transactional outbox with idempotent <b>Telegram Stars (XTR)</b> billing/refunds and LLM rewriting isolated behind a <b>5-second timeout fallback</b> onto <b>243 deterministic rules</b>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="sec-title">Languages &amp; Collaboration</h2>
+      <div class="foot-grid">
+        <div>
+          <strong>Languages</strong>
+          English (Working Proficiency B2) · Russian (C2) · Kyrgyz (Native)
+        </div>
+        <div>
+          <strong>Remote Overlap &amp; Contracting</strong>
+          08:00–12:00 ET / 14:00–18:00 CET live overlap · Direct B2B / Deel / Remote.com EOR
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
