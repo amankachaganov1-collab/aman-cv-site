@@ -883,6 +883,10 @@
             <div class="skill-cat">Reliability &amp; Delivery:</div>
             <div class="skill-val"><b>Human-in-the-Loop Queues</b>, <b>Fail-Closed Evidence Gates</b>, No-Spend Cost Guardrails, HMAC-SHA256 Auth, Automated Testing (<b>pytest</b>), CRM &amp; P&amp;L Alignment</div>
           </div>
+          <div class="skill-row">
+            <div class="skill-cat">Evaluation &amp; Quant:</div>
+            <div class="skill-val"><b>Walk-Forward Backtesting</b>, Log-Loss / Brier / Calibration, Poisson MLE (Dixon-Coles), Kelly Sizing, <b>LLM Red-Teaming</b>, Rubric &amp; Invariant Tests</div>
+          </div>
         </div>
       </section>
 
@@ -907,22 +911,24 @@
             <div class="exp-title">AI Career OS — <span>Creator &amp; Principal Systems Engineer (Live 24/7 Cloud System)</span></div>
             <div class="exp-date">2026</div>
           </div>
-          <div class="exp-ctx">Always-on cloud AI operating system (Fly.io) &amp; Telegram Mini App running verified publishing, 10-feed job discovery, and Russian neural voice briefings.</div>
+          <div class="exp-ctx">Always-on cloud AI operating system (Fly.io) &amp; Telegram Mini App running verified publishing, job and grant discovery, and Russian neural voice briefings.</div>
           <ul class="exp-list">
             <li>Built a <span class="hl">Python 3.12 / FastAPI / SQLite</span> autopilot deployed 24/7 on <b>Fly.io</b> with official <b>LinkedIn Posts &amp; Images API</b> (Little Text Format escaping + post-publish verification), <b>Meta Threads API</b> (60-day auto-refresh + signed HTTPS image uploads), and <b>X API v2</b>.</li>
             <li>Engineered a zero-trust <span class="hl">Telegram Mini App</span> locked via server-side <b>HMAC-SHA256</b> initData verification, neural TTS voice assistant, and a fail-closed <code>evidence.json</code> fact gate preventing unverified claims.</li>
-            <li>Automated daily remote job ingestion across <b>10 public ATS/remote APIs</b> (Greenhouse, Ashby, Lever, WWR, Remotive, Arbeitnow, RemoteOK, Himalayas, Jobicy, Working Nomads) backed by <b>41 automated pytest tests</b>.</li>
+            <li>Automated daily remote job ingestion across <b>85+ public ATS boards and remote feeds</b> (Greenhouse, Ashby, Lever, Workable, WWR, Remotive, RemoteOK and others) backed by <b>90+ automated pytest tests</b>.</li>
           </ul>
         </div>
 
         <div class="exp-block">
           <div class="exp-head">
-            <div class="exp-title">Completed Architecture Packages — <span>Lead AI Systems Architect</span></div>
+            <div class="exp-title">Independent Products, Open Source &amp; Architecture Packages — <span>Creator &amp; Lead Engineer</span></div>
             <div class="exp-date">2026</div>
           </div>
-          <div class="exp-ctx">Machine-readable engineering specifications, SQL migrations, and workflow scaffolds built with strict governance and zero fabricated claims.</div>
+          <div class="exp-ctx">Live products, tested code, and machine-readable specifications, each labeled honestly as live, tested, or spec.</div>
           <ul class="exp-list">
             <li><b>Open-Source Reference Library — <a href="https://github.com/amankachaganov1-collab/fail-closed-ai-guardrails" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-border);">fail-closed-ai-guardrails ↗</a> (MIT · GitHub Actions CI Passing):</b> Public Python 3.12 + Pydantic v2 + FastAPI library implementing the <b>4-state RiskEngine</b>, <b>$0 SQLite BudgetGate</b>, and <b>hard timeout fallback</b> with automated CI across Python 3.11 &amp; 3.12.</li>
+            <li><b>Bet Syndicate (Quant Forecasting &amp; Risk Engine, football markets):</b> Opponent-adjusted <b>Dixon-Coles / Poisson MLE</b> ratings, 4-method devig, 5-outcome Kelly sizing, and an LLM red-team audit that cannot override deterministic vetoes. A walk-forward test on <b>3,955 matches against Betfair Exchange</b> showed the market forecasts better (log-loss 0.986 vs 1.020), so the engine defers to it. <b>31 tests.</b></li>
+            <li><b>StealRadar — <a href="https://stealradar.app" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-border);">stealradar.app ↗</a> (Live):</b> Geo-routed sneaker deals platform for EU, UK and US shoppers. FastAPI + SQLite behind Caddy and Cloudflare, Awin feed ingestion with size normalization, click attribution, an outbound domain allowlist, and a Remotion video pipeline. <b>107 tests.</b></li>
             <li><b>Project HBM (v1.1 Multi-Agent Harness):</b> Delivered <b>21 agent contracts (A01–A21)</b>, <b>25 n8n workflow scaffolds</b> with Docker Compose, a <b>35-table PostgreSQL/Supabase migration</b>, and a <b>$0 no-spend RunPod GPU contract</b>.</li>
             <li><b>Real Estate AI Underwriter KG (90-Doc v1.0 Spec):</b> Designed a <b>9-domain FastAPI core</b> + isolated <b>RU/KY OCR worker</b> (PDFium + Tesseract + SHA-256) and deterministic <b>4-state risk engine (RED / YELLOW / GRAY / GREEN)</b> where missing files remain <b>GRAY</b>.</li>
             <li><b>Consumer Telegram Mini App &amp; Stars Billing Spec:</b> Architected React/TS + FastAPI + PostgreSQL transactional outbox with idempotent <b>Telegram Stars (XTR)</b> billing/refunds and LLM rewriting isolated behind a <b>5-second timeout fallback</b> onto <b>243 deterministic rules</b>.</li>
@@ -968,8 +974,10 @@
         <div class="bp-tabs" role="tablist" aria-label="Architecture blueprints">
           <button class="bp-tab active" role="tab" aria-selected="true" onclick="selectBlueprint('underwriter', this)">01 · 4-State Risk Engine (Live Demo)</button>
           <button class="bp-tab" role="tab" aria-selected="false" onclick="selectBlueprint('careeros', this)">02 · AI Career OS (Live 24/7)</button>
-          <button class="bp-tab" role="tab" aria-selected="false" onclick="selectBlueprint('hbm', this)">03 · Project HBM ($0 GPU Gate)</button>
-          <button class="bp-tab" role="tab" aria-selected="false" onclick="selectBlueprint('stars', this)">04 · Stars Billing &amp; 5s Fallback</button>
+          <button class="bp-tab" role="tab" aria-selected="false" onclick="selectBlueprint('quant', this)">03 · Bet Syndicate (Quant Eval)</button>
+          <button class="bp-tab" role="tab" aria-selected="false" onclick="selectBlueprint('stealradar', this)">04 · StealRadar (Live)</button>
+          <button class="bp-tab" role="tab" aria-selected="false" onclick="selectBlueprint('hbm', this)">05 · Project HBM ($0 GPU Gate)</button>
+          <button class="bp-tab" role="tab" aria-selected="false" onclick="selectBlueprint('stars', this)">06 · Stars Billing &amp; 5s Fallback</button>
         </div>
 
         <!-- BLUEPRINT 1: 4-STATE RISK ENGINE WITH INTERACTIVE SIMULATOR -->
@@ -1049,11 +1057,11 @@
             </p>
             <div class="bp-metrics">
               <div class="bp-metric">
-                <div class="bp-metric-val">10 APIs</div>
-                <div class="bp-metric-lbl">Daily Remote ATS Feeds</div>
+                <div class="bp-metric-val">85+ Feeds</div>
+                <div class="bp-metric-lbl">ATS Boards &amp; Job APIs</div>
               </div>
               <div class="bp-metric">
-                <div class="bp-metric-val">41 Tests</div>
+                <div class="bp-metric-val">90+ Tests</div>
                 <div class="bp-metric-lbl">Automated pytest Suite</div>
               </div>
               <div class="bp-metric">
@@ -1097,7 +1105,7 @@
               </div>
               <div class="diag-node">
                 <div>
-                  <div class="diag-node-title">10 Public ATS Feeds</div>
+                  <div class="diag-node-title">85+ Public Job Feeds</div>
                   <div class="diag-node-sub">Zero-cost geo filter + scoring</div>
                 </div>
               </div>
@@ -1113,7 +1121,147 @@
           </div>
         </div>
 
-        <!-- BLUEPRINT 3: PROJECT HBM -->
+        <!-- BLUEPRINT: BET SYNDICATE (EV-010) -->
+        <div class="bp-panel" id="bp-quant">
+          <div>
+            <span class="bp-badge">Tested Code · 31 pytest Tests · Private Repo, Walkthrough on Request</span>
+            <h3 class="bp-title">Bet Syndicate — Probabilistic Forecasting &amp; Risk Engine</h3>
+            <p class="bp-desc">
+              A quantitative model for football match outcomes, built to be measured honestly. The interesting part is the evaluation: it tests itself against the sharpest public benchmark available and reports the loss when it loses.
+            </p>
+            <div class="bp-metrics">
+              <div class="bp-metric">
+                <div class="bp-metric-val">3,955</div>
+                <div class="bp-metric-lbl">Matches, Walk-Forward Test</div>
+              </div>
+              <div class="bp-metric">
+                <div class="bp-metric-val">1.020</div>
+                <div class="bp-metric-lbl">Model Log-Loss</div>
+              </div>
+              <div class="bp-metric">
+                <div class="bp-metric-val">0.986</div>
+                <div class="bp-metric-lbl">Betfair Exchange Log-Loss</div>
+              </div>
+            </div>
+            <ul class="bp-points">
+              <li><b>Honest negative result:</b> Betfair Exchange prices forecast better than the model, so on main markets the engine defers to them instead of betting against them.</li>
+              <li><b>LLMs advise, code decides:</b> DeepSeek and Claude audit each case against a fixed 8-point checklist and must name a closing condition for every veto. They cannot change the deterministic verdict.</li>
+            </ul>
+            <div class="bp-tags">
+              <span class="tag">Dixon-Coles</span>
+              <span class="tag">Poisson MLE</span>
+              <span class="tag">Shin Devig</span>
+              <span class="tag">Kelly (5 outcomes)</span>
+              <span class="tag">Log-Loss / Brier</span>
+            </div>
+          </div>
+          <div class="diagram-box">
+            <div class="diag-head">
+              <span>Forecast → Evaluate → Gate</span>
+              <span>Football markets</span>
+            </div>
+            <div class="diag-node">
+              <div>
+                <div class="diag-node-title">Opponent-Adjusted Ratings</div>
+                <div class="diag-node-sub">Time-decayed Poisson/xG MLE, refit on earlier matches only</div>
+              </div>
+              <span class="diag-pill">MODEL</span>
+            </div>
+            <div class="diag-arrow">↓</div>
+            <div class="diag-node accent">
+              <div>
+                <div class="diag-node-title">Walk-Forward vs Betfair Exchange</div>
+                <div class="diag-node-sub">Log-loss, Brier score, calibration buckets</div>
+              </div>
+              <span class="diag-pill">EVAL</span>
+            </div>
+            <div class="diag-arrow">↓</div>
+            <div class="diag-node">
+              <div>
+                <div class="diag-node-title">Data Gate + Red Team</div>
+                <div class="diag-node-sub">8 fatal-error checks, lineup veto, exposure caps</div>
+              </div>
+              <span class="diag-pill">VETO</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- BLUEPRINT: STEALRADAR (EV-011) -->
+        <div class="bp-panel" id="bp-stealradar">
+          <div>
+            <span class="bp-badge">Live Product · stealradar.app</span>
+            <h3 class="bp-title">StealRadar — Geo-Routed Sneaker Deals for EU, UK &amp; US</h3>
+            <p class="bp-desc">
+              A full-stack consumer product run by one engineer: official affiliate feeds in, clean size-matched deals out, with attribution, consent and security handled properly.
+            </p>
+            <div class="bp-metrics">
+              <div class="bp-metric">
+                <div class="bp-metric-val">3 Regions</div>
+                <div class="bp-metric-lbl">EU / UK / US Geo-Routing</div>
+              </div>
+              <div class="bp-metric">
+                <div class="bp-metric-val">107 Tests</div>
+                <div class="bp-metric-lbl">Automated pytest Suite</div>
+              </div>
+              <div class="bp-metric">
+                <div class="bp-metric-val">Live</div>
+                <div class="bp-metric-lbl">Docker + Caddy + Cloudflare</div>
+              </div>
+            </div>
+            <ul class="bp-points">
+              <li><b>Messy feeds, clean catalog:</b> Awin CSV (plain, gzip or zip) is grouped into variants, with shoe sizes normalized across EU, UK and US and stale offers archived.</li>
+              <li><b>Safe redirects:</b> every outbound click passes a domain allowlist and carries attribution. Sign-ups are rate limited per IP.</li>
+            </ul>
+            <div class="bp-tags">
+              <span class="tag">FastAPI</span>
+              <span class="tag">SQLite</span>
+              <span class="tag">Awin Feeds</span>
+              <span class="tag">CF-IPCountry</span>
+              <span class="tag">Remotion 4</span>
+            </div>
+            <div style="margin-top:14px;">
+              <a class="btn btn-accent" href="https://stealradar.app" target="_blank" rel="noopener">Open stealradar.app ↗</a>
+            </div>
+          </div>
+          <div class="diagram-box">
+            <div class="diag-head">
+              <span>Feed → Deal → Click</span>
+              <span>stealradar.app</span>
+            </div>
+            <div class="diag-node">
+              <div>
+                <div class="diag-node-title">Official Affiliate Feeds</div>
+                <div class="diag-node-sub">Variant grouping, size conversion, price history</div>
+              </div>
+              <span class="diag-pill">INGEST</span>
+            </div>
+            <div class="diag-arrow">↓</div>
+            <div class="diag-node accent">
+              <div>
+                <div class="diag-node-title">Geo-Routed Catalog</div>
+                <div class="diag-node-sub">Query, then cookie, then Cloudflare country header</div>
+              </div>
+              <span class="diag-pill">ROUTE</span>
+            </div>
+            <div class="diag-arrow">↓</div>
+            <div class="diag-row-2">
+              <div class="diag-node">
+                <div>
+                  <div class="diag-node-title">/go/{id} Redirect</div>
+                  <div class="diag-node-sub">Allowlist + UTM + clickref</div>
+                </div>
+              </div>
+              <div class="diag-node">
+                <div>
+                  <div class="diag-node-title">Alerts &amp; Video</div>
+                  <div class="diag-node-sub">Discord, email, Remotion</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BLUEPRINT: PROJECT HBM -->
         <div class="bp-panel" id="bp-hbm">
           <div>
             <span class="bp-badge spec">v1.1 Architecture Pack · Ready for Cloud/GPU Deploy</span>
